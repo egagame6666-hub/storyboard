@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "generate.js": {
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     { "source": "/api/generate", "destination": "/generate.js" }
   ]

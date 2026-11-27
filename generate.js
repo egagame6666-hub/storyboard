@@ -14,7 +14,10 @@ export default async function handler(req, res) {
       });
     }
 
-    const { prompt, aspectRatio = "9:16" } = req.body || {};
+    const body = req.body || {};
+    const prompt = body.prompt;
+    const aspectRatio = body.aspect || body.aspectRatio || "9:16";
+
     if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
       return res.status(400).json({ error: "Prompt gambar wajib diisi." });
     }
